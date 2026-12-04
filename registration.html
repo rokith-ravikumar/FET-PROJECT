@@ -1,0 +1,527 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inter College Event Registration</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #eef2ff;
+        }
+
+        /* Header */
+
+        header {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        header h1 {
+            font-size: 30px;
+        }
+
+        header p {
+            margin-top: 8px;
+        }
+
+        /* Registration Box */
+
+        .container {
+            width: 90%;
+            max-width: 750px;
+            background: white;
+            margin: 40px auto;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .container h2 {
+            text-align: center;
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        /* Form */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .row .form-group {
+            width: 50%;
+        }
+
+        /* Fest Information */
+
+        #festInfo {
+            display: none;
+            background: #eff6ff;
+            border-left: 5px solid #2563eb;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        #festInfo h3 {
+            color: #1e3a8a;
+            margin-bottom: 5px;
+        }
+
+        #festInfo p {
+            color: #555;
+        }
+
+        /* Button */
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        /* Success Message */
+
+        #success {
+            display: none;
+            background: #dcfce7;
+            color: #166534;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 7px;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+
+            .row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .row .form-group {
+                width: 100%;
+            }
+
+            .container {
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h1>INTER-COLLEGE EVENT 2026</h1>
+
+        <p>
+            Register and participate in exciting events
+        </p>
+
+    </header>
+
+
+
+    <!-- REGISTRATION FORM -->
+
+    <div class="container">
+
+        <h2>Event Registration</h2>
+
+        <p class="subtitle">
+            Fill in your details to register
+        </p>
+
+
+        <form id="registrationForm">
+
+
+            <!-- NAME -->
+
+            <div class="form-group">
+
+                <label for="name">
+                    Student Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- COLLEGE -->
+
+            <div class="form-group">
+
+                <label for="college">
+                    College Name
+                </label>
+
+                <input
+                    type="text"
+                    id="college"
+                    placeholder="Enter your college name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- EMAIL + PHONE -->
+
+            <div class="row">
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="10 digit number"
+                        pattern="[0-9]{10}"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DEPARTMENT + YEAR -->
+
+            <div class="row">
+
+                <div class="form-group">
+
+                    <label for="department">
+                        Department
+                    </label>
+
+                    <select id="department" required>
+
+                        <option value="">
+                            Select Department
+                        </option>
+
+                        <option>CSE</option>
+                        <option>CSBS</option>
+                        <option>ECE</option>
+                        <option>EEE</option>
+                        <option>IT</option>
+                        <option>MECH</option>
+                        <option>CIVIL</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="year">
+                        Year
+                    </label>
+
+                    <select id="year" required>
+
+                        <option value="">
+                            Select Year
+                        </option>
+
+                        <option>1st Year</option>
+                        <option>2nd Year</option>
+                        <option>3rd Year</option>
+                        <option>4th Year</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ONE SELECTOR -->
+
+            <div class="form-group">
+
+                <label for="event">
+                    Select Event
+                </label>
+
+                <select id="event" required>
+
+                    <option value="">
+                        -- Select an Event --
+                    </option>
+
+
+                    <!-- TECH FEST -->
+
+                    <optgroup label="Tech Fest 2026">
+
+                        <option value="Coding Competition">
+                            Coding Competition
+                        </option>
+
+                        <option value="Web Development">
+                            Web Development
+                        </option>
+
+                        <option value="Debugging Contest">
+                            Debugging Contest
+                        </option>
+
+                        <option value="Paper Presentation">
+                            Paper Presentation
+                        </option>
+
+                        <option value="Technical Quiz">
+                            Technical Quiz
+                        </option>
+
+                        <option value="AI Workshop">
+                            AI & Machine Learning Workshop
+                        </option>
+
+                    </optgroup>
+
+
+
+                    <!-- CULTURAL FEST -->
+
+                    <optgroup label="Cultural Fest">
+
+                        <option value="Solo Singing">
+                            Solo Singing
+                        </option>
+
+                        <option value="Group Singing">
+                            Group Singing
+                        </option>
+
+                        <option value="Solo Dance">
+                            Solo Dance
+                        </option>
+
+                        <option value="Group Dance">
+                            Group Dance
+                        </option>
+
+                        <option value="Drama">
+                            Drama
+                        </option>
+
+                        <option value="Fashion Show">
+                            Fashion Show
+                        </option>
+
+                    </optgroup>
+
+
+
+                    <!-- SPORTS -->
+
+                    <optgroup label="Sports Meet">
+
+                        <option value="Cricket">
+                            Cricket
+                        </option>
+
+                        <option value="Football">
+                            Football
+                        </option>
+
+                        <option value="Volleyball">
+                            Volleyball
+                        </option>
+
+                        <option value="Basketball">
+                            Basketball
+                        </option>
+
+                        <option value="Badminton">
+                            Badminton
+                        </option>
+
+                        <option value="Athletics">
+                            Athletics
+                        </option>
+
+                    </optgroup>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- Participation Type -->
+           <label class="participation-title">
+        Participation Type
+            </label>
+
+          <div class="participation-options">
+
+        <label>
+        <input type="radio"
+               name="participation"
+               value="Individual"
+               required>
+        <span>Individual</span>
+    </label>
+
+    <label>
+        <input type="radio"
+               name="participation"
+               value="Team">
+        <span>Team</span>
+    </label>
+
+</div>
+            <!-- BUTTON -->
+
+            <button type="submit">
+
+                REGISTER NOW
+
+            </button>
+
+
+        </form>
+
+
+
+        <!-- SUCCESS -->
+
+        <div id="success">
+
+            🎉 Registration Successful!
+
+            <br>
+
+            Thank you for registering for the event.
+
+        </div>
+
+    </div>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        document
+            .getElementById("registrationForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                document
+                    .getElementById("success")
+                    .style.display = "block";
+
+                this.reset();
+
+            });
+
+    </script>
+
+
+</body>
+
+</html>
+```
